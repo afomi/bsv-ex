@@ -27,7 +27,8 @@ defmodule BSV.MixProject do
   defp deps do
     [
       {:basefiftyeight, "~> 0.1"},
-      {:curvy, "~> 0.3"},
+      # Hex 0.3.1 accepts invalid signatures; vendor/curvy is the patched 0.3.2.
+      {:curvy, path: "vendor/curvy", override: true},
       {:ex_doc, "~> 0.25", only: :dev, runtime: false},
       {:jason, "~> 1.2", only: :test, runtime: false}
     ]
