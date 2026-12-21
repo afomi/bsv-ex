@@ -78,7 +78,13 @@ defmodule BSV.SigTest do
 
   describe "Sig.verify/5" do
     test "must verify the signature" do
-      assert Sig.verify(@test_signature, @test_tx, 0, @prev_txout, PubKey.from_privkey(@test_privkey))
+      signature = Base.decode64!(@test_signature)
+      assert Sig.verify(signature, @test_tx, 0, @prev_txout, PubKey.from_privkey(@test_privkey))
+    end
+
+    test "is false for a signature that won't parse" do
+      # The Base64 text itself, not the bytes it stands for.
+      refute Sig.verify(@test_signature, @test_tx, 0, @prev_txout, PubKey.from_privkey(@test_privkey))
     end
   end
 
